@@ -5,13 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Santhana Lakshmi | Portfolio</title>
   <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
 </head>
 <body>
 
   <header class="site-header">
     <nav class="navbar">
       <a href="#home" class="logo">Santhana <span>Lakshmi.</span></a>
-      <ul class="nav-links">
+
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        ☰
+      </button>
+
+      <ul id="nav-links" class="nav-links">
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
@@ -96,26 +108,17 @@
 
     <!-- Projects Section -->
     <section id="projects" class="section projects-section">
-      <h2>Projects</h2>
-      <div class="projects-grid">
-        <article class="project-card">
-          <h3>Online Food Ordering &amp; Delivery App</h3>
-          <p>A full-stack web application for browsing menus, managing a cart, and placing orders.</p>
-          <a href="https://github.com/laksmi2712/food-web-app" target="_blank" rel="noopener noreferrer" class="project-link">View Project →</a>
-        </article>
-
-        <article class="project-card">
-          <h3>Personal Developer Portfolio</h3>
-          <p>A semantic single-page portfolio built from scratch using HTML5 and CSS3.</p>
-          <a href="#home" class="project-link">View Project →</a>
-        </article>
-
-        <article class="project-card">
-          <h3>Responsive E-Commerce Storefront</h3>
-          <p>A multi-page online shopping website featuring product grids, single-product detail views, and a responsive cart layout built with HTML, CSS, and JavaScript.</p>
-          <a href="https://github.com/laksmi2712/Ecommerce-website-frontend" target="_blank" rel="noopener noreferrer" class="project-link">View Project →</a>
-        </article>
+      <div class="projects-header">
+        <h2>Projects</h2>
+        <div class="filter-bar" role="group" aria-label="Filter projects">
+          <button type="button" class="filter-btn is-active" data-filter="All">All</button>
+          <button type="button" class="filter-btn" data-filter="HTML/CSS">HTML/CSS</button>
+          <button type="button" class="filter-btn" data-filter="JavaScript">JavaScript</button>
+        </div>
       </div>
+
+      <!-- Populated dynamically by renderProjects() in script.js -->
+      <div class="projects-grid"></div>
     </section>
 
     <!-- Contact Section -->
@@ -131,7 +134,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 Santhana Lakshmi. Built with HTML &amp; CSS.</p>
+    <p>&copy; 2026 Santhana Lakshmi. Built with HTML, CSS &amp; JavaScript.</p>
   </footer>
 
 </body>
