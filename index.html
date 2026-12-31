@@ -13,21 +13,33 @@
     <nav class="navbar">
       <a href="#home" class="logo">Santhana <span>Lakshmi.</span></a>
 
-      <button
-        type="button"
-        class="menu-toggle"
-        aria-label="Toggle navigation menu"
-        aria-expanded="false"
-        aria-controls="nav-links"
-      >
-        ☰
-      </button>
+      <div class="nav-controls">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Toggle dark mode"
+        >
+          🌙 Dark
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          ☰
+        </button>
+      </div>
 
       <ul id="nav-links" class="nav-links">
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#github-repos">GitHub Repos</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -119,6 +131,22 @@
 
       <!-- Populated dynamically by renderProjects() in script.js -->
       <div class="projects-grid"></div>
+    </section>
+
+    <!-- My GitHub Repos Section -->
+    <section id="github-repos" class="section repos-section">
+      <div class="repos-header">
+        <h2>My GitHub Repos</h2>
+        <div class="repo-filter-group">
+          <label for="language-filter">Language:</label>
+          <select id="language-filter" class="language-select" aria-label="Filter GitHub repositories by language">
+            <option value="All">All Languages</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="repos-status" class="repos-status" role="status">Loading...</p>
+      <div id="repos-grid" class="repos-grid"></div>
     </section>
 
     <!-- Contact Section -->
