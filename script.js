@@ -19,7 +19,6 @@ function applyTheme(theme) {
   }
 }
 
-// Apply saved theme immediately on page load
 const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || "light";
 applyTheme(savedTheme);
 
@@ -32,7 +31,7 @@ if (themeToggle) {
 }
 
 /* =========================================
-   2. FEATURED PROJECTS (WEEK 2)
+   2. FEATURED PROJECTS & MOBILE MENU
    ========================================= */
 const projects = [
   {
@@ -209,7 +208,6 @@ function renderRepos(selectedLanguage = "All") {
 async function loadRepos() {
   if (!reposGrid || !reposStatus) return;
 
-  // Show loading state before fetching
   reposStatus.textContent = "Loading...";
   reposStatus.classList.remove("is-hidden", "is-error");
   reposGrid.innerHTML = "";
@@ -223,7 +221,6 @@ async function loadRepos() {
 
     const data = await response.json();
 
-    // Sort by stars descending first, then by most recently updated
     allRepos = data.sort((a, b) => {
       if (b.stargazers_count !== a.stargazers_count) {
         return b.stargazers_count - a.stargazers_count;
@@ -231,7 +228,6 @@ async function loadRepos() {
       return new Date(b.updated_at) - new Date(a.updated_at);
     });
 
-    // Remove loading message once data arrives
     reposStatus.textContent = "";
     reposStatus.classList.add("is-hidden");
 
@@ -253,3 +249,107 @@ if (languageFilter) {
 }
 
 loadRepos();
+
+/* =========================================
+   4. WEEK 4: CLIENT-SIDE CONTACT FORM VALIDATION
+   ========================================= */
+const contactForm = document.querySelector("#contact-form");
+const nameInput = document.querySelector("#contact-name");
+const emailInput = document.querySelector("#contact-email");
+const messageInput = document.querySelector("#contact-message");
+
+const nameError = document.querySelector("#name-error");
+const emailError = document.querySelector("#email-error");
+const messageError = document.querySelector("#message-error");
+const formStatus = document.querySelector("#form-status");
+
+function setFieldError(inputEl, errorEl, message) {
+  if (!inputEl || !errorEl) return;
+  errorEl.textContent = message;
+  if (message) {
+    inputEl.classList.add("has-error");
+    inputEl.setAttribute("aria-invalid", "true");
+  } else {
+    inputEl.classList.remove("has-error");
+    inputEl.removeAttribute("aria-invalid");
+  }
+}
+
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function validateContactForm() {
+  let isValid = true;
+
+  const nameValue = nameInput.value.trim();
+  const emailValue = emailInput.value.trim();
+  const messageValue = messageInput.value.trim();
+
+  if (!nameValue) {
+    setFieldError(nameInput, nameError, "Please enter your full name.");
+    isValid = false;
+  } else {
+    setFieldError(nameInput, nameError, "");
+  }
+
+  if (!emailValue) {
+    setFieldError(emailInput, emailError, "Please enter your email address.");
+    isValid = false;
+  } else if (!isValidEmail(emailValue)) {
+    setFieldError(emailInput, emailError, "Please enter a valid email address (e.g., name@example.com).");
+    isValid = false;
+  } else {
+    setFieldError(emailInput, emailError, "");
+  }
+
+  if (!messageValue) {
+    setFieldError(messageInput, messageError, "Please enter a message.");
+    isValid = false;
+  } else if (messageValue.length < 20) {
+    setFieldError(
+      messageInput,
+      messageError,
+      `Message must be at least 20 characters (currently ${messageValue.length}/20).`
+    );
+    isValid = false;
+  } else {
+    setFieldError(messageInput, messageError, "");
+  }
+
+  return isValid;
+}
+
+if (contactForm) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    formStatus.textContent = "";
+    formStatus.className = "form-status";
+
+    const isFormValid = validateContactForm();
+
+    if (!isFormValid) {
+      formStatus.textContent = "Please fix the highlighted errors above before submitting.";
+      formStatus.classList.add("is-error");
+
+      const firstInvalid = contactForm.querySelector(".has-error");
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    const senderName = nameInput.value.trim();
+    formStatus.textContent = `Thank you, ${senderName}! Your message has been validated and sent successfully.`;
+    formStatus.classList.add("is-success");
+    contactForm.reset();
+  });
+
+  // Clear field errors live as the user corrects their input
+  [nameInput, emailInput, messageInput].forEach((field) => {
+    field.addEventListener("input", () => {
+      if (field.classList.contains("has-error")) {
+        validateContactForm();
+      }
+    });
+  });
+}
