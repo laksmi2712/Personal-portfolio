@@ -3,14 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Santhana Lakshmi | Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Santhana Lakshmi — Final-year ECE student and aspiring Java Full Stack Developer showcasing web projects, live GitHub repositories, and contact details."
+  />
+  <title>Santhana Lakshmi | Java Full Stack Developer Portfolio</title>
   <link rel="stylesheet" href="style.css" />
   <script src="script.js" defer></script>
 </head>
 <body>
+  <script>
+    if (localStorage.getItem("portfolio-theme") === "dark") {
+      document.body.classList.add("dark");
+    }
+  </script>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="site-header">
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary navigation">
       <a href="#home" class="logo">Santhana <span>Lakshmi.</span></a>
 
       <div class="nav-controls">
@@ -45,13 +56,15 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- Home Section -->
     <section id="home" class="section home-section">
       <img
         src="images/mine.png"
         alt="Portrait photo of Santhana Lakshmi"
         class="profile-img"
+        width="140"
+        height="140"
       />
       <div class="home-text">
         <p class="tagline">Java Full Stack Developer</p>
@@ -129,7 +142,6 @@
         </div>
       </div>
 
-      <!-- Populated dynamically by renderProjects() in script.js -->
       <div class="projects-grid"></div>
     </section>
 
@@ -145,14 +157,64 @@
         </div>
       </div>
 
-      <p id="repos-status" class="repos-status" role="status">Loading...</p>
+      <p id="repos-status" class="repos-status" role="status" aria-live="polite">Loading...</p>
       <div id="repos-grid" class="repos-grid"></div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- Contact Section with Validated Form -->
     <section id="contact" class="section contact-section">
-      <h2>Contact</h2>
-      <p>Interested in collaborating or connecting? Reach out below:</p>
+      <h2>Contact Me</h2>
+      <p class="contact-intro">
+        Have a question, project idea, or internship opportunity? Send a message below or connect via GitHub and LinkedIn.
+      </p>
+
+      <form id="contact-form" class="contact-form" novalidate>
+        <div class="form-group">
+          <label for="contact-name">Full Name <span aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="contact-name"
+            name="name"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            aria-describedby="name-error"
+            required
+          />
+          <span id="name-error" class="field-error" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-email">Email Address <span aria-hidden="true">*</span></label>
+          <input
+            type="email"
+            id="contact-email"
+            name="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            aria-describedby="email-error"
+            required
+          />
+          <span id="email-error" class="field-error" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-message">Message (min. 20 characters) <span aria-hidden="true">*</span></label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows="4"
+            placeholder="Write your message here (at least 20 characters)..."
+            aria-describedby="message-error"
+            required
+          ></textarea>
+          <span id="message-error" class="field-error" role="alert"></span>
+        </div>
+
+        <button type="submit" class="btn-primary submit-btn">Send Message</button>
+
+        <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+      </form>
+
       <div class="contact-links">
         <a href="mailto:youremail@example.com">Email Me</a>
         <a href="https://github.com/laksmi2712" target="_blank" rel="noopener noreferrer">GitHub</a>
